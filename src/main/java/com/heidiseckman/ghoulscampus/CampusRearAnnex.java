@@ -22,6 +22,7 @@ public class CampusRearAnnex {
         BlockState purp = Blocks.PURPLE_STAINED_GLASS.getDefaultState();
         BlockState ame = Blocks.AMETHYST_BLOCK.getDefaultState();
         BlockState glow = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState lant = Blocks.LANTERN.getDefaultState();
         BlockState soulLant = Blocks.SOUL_LANTERN.getDefaultState();
         BlockState candle = Blocks.PURPLE_CANDLE.getDefaultState().with(CandleBlock.LIT, true);
         BlockState stDownN = Blocks.POLISHED_BLACKSTONE_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.SOUTH);
@@ -34,17 +35,17 @@ public class CampusRearAnnex {
                 w.setBlockState(c.add(x, y, 0), frame ? chis : air, 2);
             }
         }
-        w.setBlockState(c.add(21, 5, 1), soulLant, 2);
-        w.setBlockState(c.add(28, 5, 1), soulLant, 2);
+        w.setBlockState(c.add(21, 5, 1), lant, 2);
+        w.setBlockState(c.add(28, 5, 1), lant, 2);
 
-        // 2. Fully Enclosed & Lit Gothic Stairwell Descending Underground (z = -1..-8, y = 0..-7, x = 21..28)
+        // 2. Fully Enclosed & Brightly Lit Gothic Stairwell Descending Underground (z = -1..-8, y = 0..-7, x = 21..28)
         for (int s = 0; s < 8; s++) {
             int sz = -1 - s;
             int sy = -s;
             for (int x = 21; x <= 28; x++) {
                 for (int y = sy; y <= 4; y++) w.setBlockState(c.add(x, y, sz), air, 2);
                 w.setBlockState(c.add(x, sy - 1, sz), brick, 2);
-                w.setBlockState(c.add(x, 5, sz), (x == 24 || x == 25) && (s % 2 == 0) ? glow : brick, 2);
+                w.setBlockState(c.add(x, 5, sz), (x == 24 || x == 25) ? glow : brick, 2);
             }
             for (int x = 22; x <= 27; x++) {
                 w.setBlockState(c.add(x, sy, sz), stDownN, 2);
@@ -54,9 +55,12 @@ public class CampusRearAnnex {
                 w.setBlockState(c.add(28, wy, sz), (s % 3 == 0) ? chis : brick, 2);
             }
             if (s % 2 == 0) {
-                w.setBlockState(c.add(22, sy + 2, sz), soulLant, 2);
-                w.setBlockState(c.add(27, sy + 2, sz), soulLant, 2);
+                w.setBlockState(c.add(22, sy + 2, sz), lant, 2);
+                w.setBlockState(c.add(27, sy + 2, sz), lant, 2);
             }
+            // Level-15 light down the entire stairwell
+            w.setBlockState(c.add(24, sy + 2, sz), invLight, 3);
+            w.setBlockState(c.add(25, sy + 2, sz), invLight, 3);
         }
 
         // 3. Underground Vaulted Creepateria & Catacombs Hall (x: 12..37, z: -34..-8, y: -8..-1)
@@ -64,7 +68,6 @@ public class CampusRearAnnex {
             for (int z = -34; z <= -8; z++) {
                 int ceilY = (x >= 18 && x <= 31) ? 0 : -1;
                 w.setBlockState(c.add(x, -8, z), (x == 13 || x == 36 || z == -33 || z == -9) ? chis : ((x + z) % 6 == 0 ? purpT : floor), 2);
-                // Keep stairwell ceiling open at z = -8 (x = 22..27) so nothing blocks the walk out!
                 if (!(z == -8 && x >= 22 && x <= 27)) {
                     w.setBlockState(c.add(x, ceilY, z), (x % 5 == 0 || z % 5 == 0) ? chis : brick, 2);
                 }
@@ -107,14 +110,16 @@ public class CampusRearAnnex {
                 w.setBlockState(c.add(x, y, -35), isPanel ? glow : brick, 2);
             }
         }
-        for (int z = -32; z <= -9; z += 4) {
+        for (int z = -33; z <= -9; z += 3) {
             w.setBlockState(c.add(24, 0, z), glow, 3);
             w.setBlockState(c.add(25, 0, z), glow, 3);
-            w.setBlockState(c.add(24, -1, z), soulLant, 3);
+            w.setBlockState(c.add(24, -1, z), lant, 3);
             w.setBlockState(c.add(16, -1, z), glow, 3);
             w.setBlockState(c.add(33, -1, z), glow, 3);
-            for (int lx : new int[]{15, 20, 25, 30, 34}) {
-                if (w.getBlockState(c.add(lx, -3, z)).isAir()) w.setBlockState(c.add(lx, -3, z), invLight, 3);
+            // Bright level-15 light grid at both ceiling height (y=-2) and floor/table height (y=-5)
+            for (int lx : new int[]{14, 19, 24, 29, 35}) {
+                if (w.getBlockState(c.add(lx, -2, z)).isAir()) w.setBlockState(c.add(lx, -2, z), invLight, 3);
+                if (w.getBlockState(c.add(lx, -5, z)).isAir()) w.setBlockState(c.add(lx, -5, z), invLight, 3);
             }
         }
 
@@ -142,7 +147,7 @@ public class CampusRearAnnex {
         for (int[] corner : new int[][]{{13, -33}, {36, -33}, {13, -9}, {36, -9}}) {
             w.setBlockState(c.add(corner[0], -7, corner[1]), ame, 2);
             w.setBlockState(c.add(corner[0], -6, corner[1]), ame, 2);
-            w.setBlockState(c.add(corner[0], -5, corner[1]), soulLant, 2);
+            w.setBlockState(c.add(corner[0], -5, corner[1]), lant, 2);
         }
 
         for (int x = 18; x <= 31; x++) {

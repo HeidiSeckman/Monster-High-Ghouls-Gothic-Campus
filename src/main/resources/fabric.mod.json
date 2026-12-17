@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "monster-high-ghouls-gothic-campus",
   "version": "${version}",
-  "name": "Monster High Ghouls Gothic Campus",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "name": "Monster High: Ghouls' Gothic Campus",
+  "description": "Explore a spooky-chic, gothic-glam campus inspired by Monster High! Discover a modular gothic castle, stained-glass domes, secret underground catacombs, and haunted pastel forests.",
   "authors": [
-    "Me!"
+    "Heidi Seckman"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "homepage": "https://github.io",
+    "sources": "https://github.com"
   },
   "license": "CC0-1.0",
   "icon": "assets/monster-high-ghouls-gothic-campus/icon.png",
@@ -17,6 +17,9 @@
   "entrypoints": {
     "main": [
       "com.heidiseckman.ghoulscampus.GhoulsCampusMod"
+    ],
+    "client": [
+      "com.heidiseckman.ghoulscampus.GhoulsCampusClient"
     ]
   },
   "mixins": [

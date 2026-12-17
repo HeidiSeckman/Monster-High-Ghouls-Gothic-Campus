@@ -44,7 +44,6 @@ public class GhoulsCampusMod implements ModInitializer {
             waitTicks = 5;
         });
 
-        // Instantly discard any animals/mobs that spawn or load inside school grounds
         ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
             if ((entity instanceof AnimalEntity || entity instanceof BatEntity || entity instanceof MobEntity)
                     && !(entity instanceof VillagerEntity)
@@ -81,7 +80,6 @@ public class GhoulsCampusMod implements ModInitializer {
                 }
             }
 
-            // Sweep school grounds every second to remove any existing or wandering animals permanently
             if (savedCenter != null && ++cleanupTicks >= 20) {
                 cleanupTicks = 0;
                 Box campusBox = new Box(
