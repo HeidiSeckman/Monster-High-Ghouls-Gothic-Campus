@@ -78,6 +78,18 @@ public class CampusOuterDetails {
         CampusMarquee.build(w, c.add(6, 0, 58), brick, chis, floor, bars, lant);
         CampusMarquee.buildGateMonument(w, c.add(11, 0, 117), brick, chis, lant);
         CampusMarquee.buildGateMonument(w, c.add(33, 0, 117), brick, chis, lant);
+        // Clear any trees/leaves in front of both gate signs (x = 8..42, z = 118..145)
+        for (int sx = 8; sx <= 42; sx++) {
+            for (int sz = 118; sz <= 145; sz++) {
+                if (sx >= 19 && sx <= 31) continue;
+                for (int sy = 1; sy <= 25; sy++) {
+                    BlockState bs = w.getBlockState(c.add(sx, sy, sz));
+                    if (bs.isIn(net.minecraft.registry.tag.BlockTags.LOGS) || bs.isIn(net.minecraft.registry.tag.BlockTags.LEAVES) || bs.isOf(Blocks.WARPED_WART_BLOCK)) {
+                        w.setBlockState(c.add(sx, sy, sz), Blocks.AIR.getDefaultState(), 2);
+                    }
+                }
+            }
+        }
         buildGraveyard(w, c.add(42, 0, 120), brick, chis, wall, bars, lant);
 
         CampusTowersAndWalls.buildGothicWatchtower(w, c.add(-26, 0, 122), brick, chis, wall, bars, lant, floor);
