@@ -106,8 +106,8 @@ public class CampusOuterDetails {
             }
         }
         // Clear all trees/leaves in front of both gate signs AFTER forest generation completes
-        for (int sx = 6; sx <= 44; sx++) {
-            for (int sz = 118; sz <= 150; sz++) {
+        for (int sx = 11; sx <= 39; sx++) {
+            for (int sz = 118; sz <= 124; sz++) {
                 if (sx >= 19 && sx <= 31) continue;
                 for (int sy = 1; sy <= 25; sy++) {
                     BlockState bs = w.getBlockState(c.add(sx, sy, sz));
