@@ -85,7 +85,6 @@ public class CampusOuterDetails {
         CampusGlassBuildings.buildConservatory(w, c.add(-50, 0, 18), brick, chis, floor, lant);
 
         plantDeadTree(w, c.add(-44, 1, 86));
-        plantDeadTree(w, c.add(36, 1, 134));
         plantSpookyTree(w, c.add(-30, 1, 78), 1);
         plantSpookyTree(w, c.add(-2, 1, 56), 1);
         plantSpookyTree(w, c.add(66, 1, 82), 2);
