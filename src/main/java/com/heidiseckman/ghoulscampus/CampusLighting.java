@@ -56,5 +56,22 @@ public class CampusLighting {
                 if (w.getBlockState(lp).isAir()) w.setBlockState(lp, invLight, 3);
             }
         }
+        // Brighten 2nd & 3rd floors across the entire main building & wings (invisible level-15 light + ceiling lanterns)
+        for (int x = 3; x <= 46; x += 4) {
+            for (int z = 3; z <= 30; z += 4) {
+                for (int ly : new int[]{11, 14, 19, 22}) {
+                    BlockPos lp = c.add(x, ly, z);
+                    if (w.getBlockState(lp).isAir()) w.setBlockState(lp, invLight, 3);
+                }
+            }
+        }
+        for (int x = -72; x <= 120; x += 5) {
+            for (int z = 3; z <= 80; z += 5) {
+                for (int ly : new int[]{12, 19}) {
+                    BlockPos lp = c.add(x, ly, z);
+                    if (w.getBlockState(lp).isAir()) w.setBlockState(lp, invLight, 3);
+                }
+            }
+        }
     }
 }
