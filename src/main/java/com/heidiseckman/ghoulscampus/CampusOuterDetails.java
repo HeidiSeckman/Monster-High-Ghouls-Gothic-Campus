@@ -76,6 +76,8 @@ public class CampusOuterDetails {
         }
 
         CampusMarquee.build(w, c.add(6, 0, 58), brick, chis, floor, bars, lant);
+        CampusMarquee.buildGateMonument(w, c.add(11, 0, 117), brick, chis, lant);
+        CampusMarquee.buildGateMonument(w, c.add(33, 0, 117), brick, chis, lant);
         buildGraveyard(w, c.add(42, 0, 120), brick, chis, wall, bars, lant);
 
         CampusTowersAndWalls.buildGothicWatchtower(w, c.add(-26, 0, 122), brick, chis, wall, bars, lant, floor);

@@ -67,4 +67,53 @@ public class CampusMarquee {
             }
         }
     }
+
+    public static void buildGateMonument(ServerWorld w, BlockPos orig, BlockState brick, BlockState chis, BlockState lant) {
+        BlockState mag = Blocks.MAGENTA_STAINED_GLASS.getDefaultState();
+        BlockState purp = Blocks.PURPLE_STAINED_GLASS.getDefaultState();
+        BlockState glow = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState cap = Blocks.POLISHED_BLACKSTONE_SLAB.getDefaultState();
+
+        // Ivy League-style brick & chiseled stone monument wall (7 wide x 4 tall)
+        for (int x = 0; x <= 6; x++) {
+            boolean isPier = (x == 0 || x == 6);
+            w.setBlockState(orig.add(x, 0, 0), chis, 2);
+            w.setBlockState(orig.add(x, 1, 0), chis, 2);
+            if (isPier) {
+                for (int y = 2; y <= 4; y++) w.setBlockState(orig.add(x, y, 0), chis, 2);
+                w.setBlockState(orig.add(x, 5, 0), lant, 2);
+            } else {
+                w.setBlockState(orig.add(x, 2, 0), (x == 3) ? purp : mag, 2);
+                w.setBlockState(orig.add(x, 3, 0), (x == 3) ? purp : mag, 2);
+                w.setBlockState(orig.add(x, 2, -1), glow, 2);
+                w.setBlockState(orig.add(x, 3, -1), glow, 2);
+                w.setBlockState(orig.add(x, 4, 0), chis, 2);
+                w.setBlockState(orig.add(x, 5, 0), cap, 2);
+            }
+        }
+
+        BlockState signState = Blocks.WARPED_WALL_SIGN.getDefaultState().with(WallSignBlock.FACING, Direction.SOUTH);
+        String[][] lines = new String[][]{
+            {"✦ MONSTER", "HIGH ✦", "ACADEMY OF", "GHOULS"},
+            {"★ EST. 2010 ★", "FREAKY", "JUST GOT", "FABULOUS"},
+            {"✦ WELCOME", "STUDENTS ✦", "BE YOURSELF", "BE UNIQUE"}
+        };
+
+        for (int i = 0; i < 3; i++) {
+            BlockPos sp = orig.add(2 + i, 3, 1);
+            w.setBlockState(sp, signState, 3);
+            BlockEntity be = w.getBlockEntity(sp);
+            if (be instanceof SignBlockEntity sbe) {
+                SignText txt = sbe.getFrontText()
+                    .withColor(DyeColor.MAGENTA)
+                    .withGlowing(true)
+                    .withMessage(0, Text.literal(lines[i][0]))
+                    .withMessage(1, Text.literal(lines[i][1]))
+                    .withMessage(2, Text.literal(lines[i][2]))
+                    .withMessage(3, Text.literal(lines[i][3]));
+                sbe.setText(txt, true);
+                sbe.markDirty();
+            }
+        }
+    }
 }
