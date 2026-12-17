@@ -85,6 +85,7 @@ public class CampusOuterDetails {
         CampusGlassBuildings.buildConservatory(w, c.add(-50, 0, 18), brick, chis, floor, lant);
 
         plantDeadTree(w, c.add(-44, 1, 86));
+        plantDeadTree(w, c.add(36, 1, 134));
         plantSpookyTree(w, c.add(-30, 1, 78), 1);
         plantSpookyTree(w, c.add(-2, 1, 56), 1);
         plantSpookyTree(w, c.add(66, 1, 82), 2);
@@ -102,18 +103,6 @@ public class CampusOuterDetails {
                           : (tx < -92 ? -Math.min(6, (-92 - tx) / 3)
                           : (tx > 142 ? -Math.min(6, (tx - 142) / 3) : 0));
                     plantSpookyTree(w, c.add(tx, h + 1, tz), Math.abs(tx * 3 + tz * 7) % 3);
-                }
-            }
-        }
-        // Clear all trees/leaves in front of both gate signs AFTER forest generation completes
-        for (int sx = 11; sx <= 39; sx++) {
-            for (int sz = 118; sz <= 124; sz++) {
-                if (sx >= 19 && sx <= 31) continue;
-                for (int sy = 1; sy <= 25; sy++) {
-                    BlockState bs = w.getBlockState(c.add(sx, sy, sz));
-                    if (bs.isIn(net.minecraft.registry.tag.BlockTags.LOGS) || bs.isIn(net.minecraft.registry.tag.BlockTags.LEAVES) || bs.isOf(Blocks.WARPED_WART_BLOCK)) {
-                        w.setBlockState(c.add(sx, sy, sz), Blocks.AIR.getDefaultState(), 2);
-                    }
                 }
             }
         }
