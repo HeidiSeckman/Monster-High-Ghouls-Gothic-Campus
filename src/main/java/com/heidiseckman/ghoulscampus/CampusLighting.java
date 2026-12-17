@@ -73,5 +73,20 @@ public class CampusLighting {
                 }
             }
         }
+        // Brighten underground Catacombs & Stairwell with invisible level-15 light (no bulky blocks)
+        for (int z = -33; z <= -9; z += 4) {
+            for (int x = 14; x <= 35; x += 4) {
+                for (int ly : new int[]{-5, -2}) {
+                    BlockPos lp = c.add(x, ly, z);
+                    if (w.getBlockState(lp).isAir()) w.setBlockState(lp, invLight, 3);
+                }
+            }
+        }
+        for (int s = 0; s < 8; s++) {
+            for (int sx : new int[]{23, 26}) {
+                BlockPos sp = c.add(sx, 2 - s, -1 - s);
+                if (w.getBlockState(sp).isAir()) w.setBlockState(sp, invLight, 3);
+            }
+        }
     }
 }
