@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "monster-high-ghouls-gothic-campus",
+  "version": "${version}",
+  "name": "Monster High Ghouls Gothic Campus",
+  "description": "This is an example description! Tell everyone what your mod is about!",
+  "authors": [
+    "Me!"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/monster-high-ghouls-gothic-campus/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.heidiseckman.ghoulscampus.GhoulsCampusMod"
+    ]
+  },
+  "mixins": [
+    "monster-high-ghouls-gothic-campus.mixins.json",
+    {
+      "config": "monster-high-ghouls-gothic-campus.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

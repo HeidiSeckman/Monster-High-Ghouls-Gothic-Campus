@@ -1,0 +1,1 @@
+{"name":"ghouls_campus:castle_pool","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"ghouls_campus:mh_center_clocktower","projection":"rigid","processors":"minecraft:empty"}}]}

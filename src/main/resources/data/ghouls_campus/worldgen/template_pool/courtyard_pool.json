@@ -1,0 +1,1 @@
+{"name":"ghouls_campus:courtyard_pool","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"ghouls_campus:mh_courtyard_fountain","projection":"rigid","processors":"minecraft:empty"}}]}
