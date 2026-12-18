@@ -88,5 +88,24 @@ public class CampusLighting {
                 if (w.getBlockState(sp).isAir()) w.setBlockState(sp, invLight, 3);
             }
         }
+        // Force full block-light update in underground Catacombs & Stairwell (flag 3)
+        for (int z = -33; z <= -9; z += 3) {
+            for (int x = 14; x <= 35; x += 3) {
+                for (int ly : new int[]{-6, -3}) {
+                    BlockPos lp = c.add(x, ly, z);
+                    if (w.getBlockState(lp).isAir() || w.getBlockState(lp).isOf(Blocks.LIGHT)) {
+                        w.setBlockState(lp, invLight, 3);
+                    }
+                }
+            }
+        }
+        for (int s = 0; s < 8; s++) {
+            for (int sx : new int[]{23, 26}) {
+                BlockPos sp = c.add(sx, 2 - s, -1 - s);
+                if (w.getBlockState(sp).isAir() || w.getBlockState(sp).isOf(Blocks.LIGHT)) {
+                    w.setBlockState(sp, invLight, 3);
+                }
+            }
+        }
     }
 }
